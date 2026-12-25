@@ -46,7 +46,7 @@ public class CommandAlterRate implements ICommand {
 
     @Override
     public boolean canCommandSenderUseCommand(ICommandSender p_71519_1_) {
-        return true;
+        return p_71519_1_.canCommandSenderUseCommand(2, getCommandName());
     }
 
     @Override
