@@ -25,11 +25,39 @@ public class TileEntityBoundJar extends TileJarFillable {
         return 40;
     }
 
+    /** Linked jars share their contents, so another one may have changed them since this one last ticked */
+    private void refresh() {
+        if (worldObj == null || worldObj.isRemote) return;
+        AspectList shared = BoundJarNetworkManager.getAspect(networkName);
+        aspect = shared.getAspects()[0];
+        amount = shared.getAmount(aspect);
+    }
+
+    @Override
+    public AspectList getAspects() {
+        refresh();
+        return super.getAspects();
+    }
+
+    @Override
+    public boolean doesContainerContainAmount(Aspect tag, int amt) {
+        refresh();
+        return super.doesContainerContainAmount(tag, amt);
+    }
+
+    @Override
+    public boolean doesContainerContain(AspectList aspects) {
+        refresh();
+        return super.doesContainerContain(aspects);
+    }
+
     public Aspect getSuctionType(ForgeDirection loc) {
+        refresh();
         return this.aspect;
     }
 
     public int getSuctionAmount(ForgeDirection loc) {
+        refresh();
         if (this.amount < this.maxAmount) {
             return 40;
         }
@@ -37,10 +65,12 @@ public class TileEntityBoundJar extends TileJarFillable {
     }
 
     public Aspect getEssentiaType(ForgeDirection loc) {
+        refresh();
         return this.aspect;
     }
 
     public int getEssentiaAmount(ForgeDirection loc) {
+        refresh();
         return this.amount;
     }
 
@@ -63,7 +93,6 @@ public class TileEntityBoundJar extends TileJarFillable {
 
     @Override
     public void markDirty() {
-        super.markDirty();
         aspectList.remove(aspect);
 
         aspectList.add(aspect, amount);
@@ -73,6 +102,7 @@ public class TileEntityBoundJar extends TileJarFillable {
         if (!worldObj.isRemote) {
             BoundJarNetworkManager.markDirty(networkName);
         }
+        super.markDirty();
     }
 
     public void setColor(int color) {

@@ -7,6 +7,7 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -121,15 +122,18 @@ public class BlockBoundJar extends BlockJar {
             }
             world.playSoundAtEntity(player, "liquid.swim", 0.25F, 1.0F);
         } else if (helditem != null && jar.amount >= 8 && aspect == null) {
+            Aspect taken = jar.aspect;
+            if (player instanceof EntityPlayerMP playerMP && !jar.takeFromContainer(taken, 8)) {
+                // The client already filled its phial
+                playerMP.sendContainerToPlayer(playerMP.inventoryContainer);
+                return true;
+            }
             player.inventory.decrStackSize(player.inventory.currentItem, 1);
             ItemStack newPhial = new ItemStack(ConfigItems.itemEssence, 1, 1);
-            AspectList setAspect = new AspectList().add(jar.aspect, 8);
+            AspectList setAspect = new AspectList().add(taken, 8);
             ((ItemEssence) newPhial.getItem()).setAspects(newPhial, setAspect);
             if (!player.inventory.addItemStackToInventory(newPhial)) {
                 player.dropItem(newPhial.getItem(), 1);
-            }
-            if (!world.isRemote) {
-                jar.takeFromContainer(jar.aspect, 8);
             }
             world.playSoundAtEntity(player, "liquid.swim", 0.25F, 1.0F);
         }
