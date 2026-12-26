@@ -17,7 +17,6 @@ import cpw.mods.fml.relauncher.SideOnly;
 import flaxbeard.thaumicexploration.ThaumicExploration;
 import flaxbeard.thaumicexploration.tile.TileEntityTrashJar;
 import thaumcraft.api.aspects.Aspect;
-import thaumcraft.api.aspects.AspectList;
 import thaumcraft.common.blocks.BlockJar;
 import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.items.ItemEssence;
@@ -109,16 +108,6 @@ public class BlockTrashJar extends BlockJar {
             if (!player.inventory.addItemStackToInventory(new ItemStack(ConfigItems.itemEssence, 1, 0))) {
                 player.dropItem(ConfigItems.itemEssence, 1);
             }
-            world.playSoundAtEntity(player, "liquid.swim", 0.25F, 1.0F);
-        } else if (helditem != null && jar.amount >= 8 && aspect == null) {
-            player.inventory.decrStackSize(player.inventory.currentItem, 1);
-            ItemStack newPhial = new ItemStack(ConfigItems.itemEssence, 1, 1);
-            AspectList setAspect = new AspectList().add(jar.aspect, 8);
-            ((ItemEssence) newPhial.getItem()).setAspects(newPhial, setAspect);
-            if (!player.inventory.addItemStackToInventory(newPhial)) {
-                player.dropItem(newPhial.getItem(), 1);
-            }
-            jar.takeFromContainer(jar.aspect, 8);
             world.playSoundAtEntity(player, "liquid.swim", 0.25F, 1.0F);
         }
         return super.onBlockActivated(world, x, y, z, player, par6, par7, par8, par9);

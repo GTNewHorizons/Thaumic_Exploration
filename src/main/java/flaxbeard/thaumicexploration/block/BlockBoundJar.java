@@ -97,6 +97,10 @@ public class BlockBoundJar extends BlockJar {
         ItemStack helditem = player.getHeldItem();
 
         if (helditem == null || !(helditem.getItem() instanceof ItemEssence)) return false;
+        if (world.isRemote) {
+            return true;
+        }
+        jar.refresh();
 
         ItemEssence phial = (ItemEssence) helditem.getItem();
         Aspect aspect = null;
@@ -113,26 +117,26 @@ public class BlockBoundJar extends BlockJar {
                         || (jar.aspect != null && jar.aspect == aspect && amount >= 8))) {
             player.getHeldItem().stackSize--;
             jar.aspect = aspect;
-            if (!world.isRemote) {
-                jar.addToContainer(aspect, amount);
-            }
+            jar.addToContainer(aspect, amount);
             if (!player.inventory.addItemStackToInventory(new ItemStack(ConfigItems.itemEssence, 1, 0))) {
                 player.dropItem(ConfigItems.itemEssence, 1);
             }
             world.playSoundAtEntity(player, "liquid.swim", 0.25F, 1.0F);
         } else if (helditem != null && jar.amount >= 8 && aspect == null) {
+            Aspect taken = jar.aspect;
+            if (!jar.takeFromContainer(taken, 8)) {
+                return true;
+            }
             player.inventory.decrStackSize(player.inventory.currentItem, 1);
             ItemStack newPhial = new ItemStack(ConfigItems.itemEssence, 1, 1);
-            AspectList setAspect = new AspectList().add(jar.aspect, 8);
+            AspectList setAspect = new AspectList().add(taken, 8);
             ((ItemEssence) newPhial.getItem()).setAspects(newPhial, setAspect);
             if (!player.inventory.addItemStackToInventory(newPhial)) {
-                player.dropItem(newPhial.getItem(), 1);
-            }
-            if (!world.isRemote) {
-                jar.takeFromContainer(jar.aspect, 8);
+                player.entityDropItem(newPhial, 0);
             }
             world.playSoundAtEntity(player, "liquid.swim", 0.25F, 1.0F);
         }
+        player.inventoryContainer.detectAndSendChanges();
         return super.onBlockActivated(world, x, y, z, player, par6, par7, par8, par9);
     }
 }
