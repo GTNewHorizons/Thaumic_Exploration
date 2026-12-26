@@ -45,7 +45,9 @@ public class SoulBrazierProvider implements IWailaDataProvider {
             list.add(StatCollector.translateToLocalFormatted("ttwaila.soulBrazier.warp", brazier.storedWarp));
         } else list.add(StatCollector.translateToLocal("ttwaila.soulBrazier.notActive"));
 
-        list.add(StatCollector.translateToLocalFormatted("ttwaila.soulBrazier.owner", brazier.owner.getName()));
+        if (brazier.owner != null) {
+            list.add(StatCollector.translateToLocalFormatted("ttwaila.soulBrazier.owner", brazier.owner.getName()));
+        }
 
         return list;
     }
