@@ -37,7 +37,7 @@ public class BlockEverfullUrn extends BlockContainer {
 
     public BlockEverfullUrn() {
         super(Material.rock);
-        // TODO Auto-generated constructor stub
+        this.setBlockBounds(2.0F / 16.0F, 0.0F, 2.0F / 16.0F, 14.0F / 16.0F, 1.0F, 14.0F / 16.0F);
     }
 
     public TileEntity createNewTileEntity(World par1World) {
