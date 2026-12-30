@@ -27,7 +27,7 @@ public class BlockEverfullUrnRenderer implements ISimpleBlockRenderingHandler {
         IIcon icon = block.getBlockTextureFromSide(2);
         float f4 = 0;
         Tessellator tessellator = Tessellator.instance;
-        block.setBlockBounds(f1, 0.0F, f1, f, 1.0F, f);
+        renderer.setRenderBounds(f1, 0.0D, f1, f, 1.0D, f);
         tessellator.startDrawingQuads();
         tessellator.setNormal(1.0F, 0.0F, 0.0F);
         renderer.renderFaceXPos(block, (double) ((float) x), (double) y, (double) z, icon);
@@ -154,7 +154,7 @@ public class BlockEverfullUrnRenderer implements ISimpleBlockRenderingHandler {
         IIcon icon = block.getBlockTextureFromSide(2);
         f4 = (2.0F / 16.0F);
         f4 = 0;
-        block.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+        renderer.setRenderBounds(2.0D / 16.0D, 0.0D, 2.0D / 16.0D, 14.0D / 16.0D, 1.0D, 14.0D / 16.0D);
         renderer.renderFaceXPos(block, (double) ((float) x - f4), (double) y, (double) z, icon);
         renderer.renderFaceXNeg(block, (double) ((float) x + f4), (double) y, (double) z, icon);
         renderer.renderFaceZNeg(block, (double) x, (double) y, (double) ((float) z + f4), icon);
