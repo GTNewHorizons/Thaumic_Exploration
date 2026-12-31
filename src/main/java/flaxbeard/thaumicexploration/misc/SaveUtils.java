@@ -4,6 +4,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
@@ -41,7 +42,16 @@ public class SaveUtils {
     public static boolean addWarpPermOfflinePlayer(String owner, int addedWarp) {
 
         Path playerDataDir = DimensionManager.getCurrentSaveRootDirectory().toPath().resolve("playerdata");
-        Path playerDataPath = playerDataDir.resolve(owner + ".thaum");
+        Path playerDataPath;
+        try {
+            playerDataPath = playerDataDir.resolve(owner + ".thaum");
+        } catch (InvalidPathException e) {
+            playerDataPath = null;
+        }
+        if (playerDataPath == null || !playerDataDir.equals(playerDataPath.getParent())) {
+            Thaumcraft.log.error("Not a valid player name for Thaumcraft data: {}", owner);
+            return false;
+        }
         Path backupDataPath = playerDataDir.resolve(owner + ".thaumback");
 
         if (!Files.exists(playerDataPath)) {
