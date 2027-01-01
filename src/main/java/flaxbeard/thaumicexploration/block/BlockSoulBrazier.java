@@ -51,7 +51,9 @@ public class BlockSoulBrazier extends BlockContainer {
     @Override
     public void onBlockPlacedBy(World worldIn, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn) {
         super.onBlockPlacedBy(worldIn, x, y, z, placer, itemIn);
-        ((TileEntitySoulBrazier) worldIn.getTileEntity(x, y, z)).owner = ((EntityPlayer) placer).getGameProfile();
+        if (placer instanceof EntityPlayer player) {
+            ((TileEntitySoulBrazier) worldIn.getTileEntity(x, y, z)).owner = player.getGameProfile();
+        }
     }
 
     /**
